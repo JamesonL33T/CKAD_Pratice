@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: meta
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-deployment
+  namespace: meta
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dev-deployment
+  template:
+    metadata:
+      labels:
+        app: dev-deployment
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: log-generator
+        image: bitnami/kubectl:latest
+        command: ["/bin/sh","-c"]
+        args:
+          - |
+            echo "[INFO] dev-deployment log generator starting..."
+            echo "[INFO] Intentionally running a command that will fail due to RBAC."
+            while true; do
+              echo "[ERROR] Attempting to list deployments in namespace meta..."
+              kubectl -n meta get deployments 2>&1 | sed 's/^/[KUBECTL] /'
+              echo "[ERROR] Another simulated error line for realism"
+              sleep 10
+            done

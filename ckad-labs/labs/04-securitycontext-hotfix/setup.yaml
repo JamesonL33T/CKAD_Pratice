@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: quetzal
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hotfix-deployment
+  namespace: quetzal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hotfix
+  template:
+    metadata:
+      labels:
+        app: hotfix
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
+        # Intentionally incomplete for the task:
+        # - does NOT set runAsUser: 30000
+        # - does NOT set allowPrivilegeEscalation: false

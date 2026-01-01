@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cute-panda
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: cute-panda
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get","list","watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: configmap-reader
+  namespace: cute-panda
+rules:
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["get","list","watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: job-reader
+  namespace: cute-panda
+rules:
+- apiGroups: ["batch"]
+  resources: ["jobs"]
+  verbs: ["get","list","watch"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scraper
+  namespace: cute-panda
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scraper
+  template:
+    metadata:
+      labels:
+        app: scraper
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: scraper
+        image: bitnami/kubectl:latest
+        command: ["/bin/sh","-c"]
+        args:
+          - |
+            echo "[INFO] scraper starting in namespace=cute-panda"
+            echo "[INFO] attempting API call that should fail until RBAC is fixed..."
+            while true; do
+              TS=$(date -Iseconds)
+              echo "[$TS] [ERROR] Trying to list ConfigMaps in cute-panda..."
+              kubectl -n cute-panda get configmaps 2>&1 | sed 's/^/[KUBECTL] /'
+              sleep 8
+            done

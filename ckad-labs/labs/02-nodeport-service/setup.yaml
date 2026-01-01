@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ckad00017
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ckad00017-deployment
+  namespace: ckad00017
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rover-app
+  template:
+    metadata:
+      labels:
+        app: rover-app
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
