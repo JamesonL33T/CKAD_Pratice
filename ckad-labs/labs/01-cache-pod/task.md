@@ -1,7 +1,7 @@
 Task:
 A web application requires a specific version of redis to be used as a cache.
 
-- Namespace: web (already exists after setup)
+- Namespace: web (Need to create)
 - Create a Pod named: cache
 - Image: Ifccncf/redis:3.2
 - Expose port: 6379
