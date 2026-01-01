@@ -1,8 +1,16 @@
 Task:
-Create a Job from an existing CronJob.
+Create a CronJob named ppi that executes a Pod running:
+- container name: pi
+- image: perl:5
+- command: ["perl","-Mbignum=bpi","-wle","print bpi(2000)"]
 
-- CronJob name: ppi
-- Create a one-off Job named: ppi-test
-- Verify the Job completes successfully
+Configure the CronJob:
+- Execute every 5 minutes
+- Retain 2 completed Jobs
+- Retain 4 failed Jobs
+- Never restart the Pod
+- Terminate the Pod after 8 seconds
 
-Note: Setup includes a short ActiveDeadlineSeconds to force you to inspect why it fails.
+For testing:
+- Manually create a Job named ppi-test from CronJob ppi
+- Verify Job behavior/completion

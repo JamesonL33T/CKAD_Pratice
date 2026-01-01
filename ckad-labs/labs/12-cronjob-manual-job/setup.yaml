@@ -4,6 +4,8 @@ metadata:
   name: ppi
 spec:
   schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 4
   jobTemplate:
     spec:
       activeDeadlineSeconds: 8

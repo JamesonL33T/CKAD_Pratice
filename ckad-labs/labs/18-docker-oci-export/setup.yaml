@@ -1,0 +1,4 @@
+# No Kubernetes objects needed for this lab.
+apiVersion: v1
+kind: List
+items: []

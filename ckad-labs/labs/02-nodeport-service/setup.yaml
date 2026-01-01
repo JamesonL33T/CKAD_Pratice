@@ -9,6 +9,7 @@ metadata:
   name: ckad00017-deployment
   namespace: ckad00017
 spec:
+  # Intentionally not 3 yet (task requires you to update)
   replicas: 1
   selector:
     matchLabels:
@@ -17,6 +18,7 @@ spec:
     metadata:
       labels:
         app: rover-app
+        # Intentionally missing Tier=dmz (task requires you to add it to pod template)
     spec:
       containers:
       - name: web

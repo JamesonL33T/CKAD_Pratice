@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nov2025
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: nov2025
+spec:
+  replicas: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      # Intentionally not set to required values yet
+      maxSurge: 25%
+      maxUnavailable: 25%
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers:
+      - name: app
+        # Start with a baseline image; you will update to the required version as part of the task.
+        image: repo/nginx:1.12
+        ports:
+        - containerPort: 80

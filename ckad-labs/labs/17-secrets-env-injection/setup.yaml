@@ -1,0 +1,6 @@
+# No objects are created here on purpose.
+# This lab is an "author it from scratch" secret+pod task.
+# (Default namespace already exists.)
+apiVersion: v1
+kind: List
+items: []
